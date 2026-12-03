@@ -24,3 +24,6 @@ dist/
 *.tmp
 __pycache__/
 *.pyc
+
+# Local photos (do not push to GitHub)
+photos/
