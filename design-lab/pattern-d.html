@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pattern D: Swiss Civic &amp; Campus Dual-Hub｜滋賀大学陸上競技部</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" />
+  <style>
+    /* ==========================================================================
+       Pattern D — Digital Agency (DADS) × Apple × Linear
+       Rules:
+       - Gallery-clean white canvas (#fbfbfd) so photos retain 100% natural color
+       - Unobstructed Panorama Hero: clean typographic header above wide photo
+       - DADS inverse tracking scale (0 on display, 0.01em H2, 0.02em body)
+       - 44x44px touch targets, high-visibility focus ring (#ffd43d + #00539b)
+       - Swiss 12-col modular 1px border grid + Dual-Campus Quick Hub
+       ========================================================================== */
+    :root {
+      --canvas: #fbfbfd;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --blue: #00539b;
+      --blue-strong: #003d75;
+      --blue-pale: #e8f1fb;
+      --ink: #111827;
+      --ink-sub: #374151;
+      --ink-muted: #6b7280;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --focus-yellow: #ffd43d;
+      --px: clamp(20px, 5vw, 72px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      background-color: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* DADS-inspired ultra-clear focus indicator */
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      box-shadow: 0 0 0 5px var(--focus-yellow);
+      border-radius: 4px;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      letter-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Frosted Gallery Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(251, 251, 253, 0.88);
+      backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 var(--px);
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      background-color: var(--blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-name {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.01em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav a {
+      min-height: 44px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-sub);
+      border-radius: 8px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .nav a:hover {
+      background-color: var(--subtle);
+      color: var(--blue);
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn--primary {
+      background-color: var(--blue);
+      color: #ffffff !important;
+    }
+
+    .btn--primary:hover {
+      background-color: var(--blue-strong);
+    }
+
+    .btn--secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn--secondary:hover {
+      background-color: var(--subtle);
+      border-color: var(--blue);
+    }
+
+    /* Apple / Linear Gallery Panorama Hero (Zero dark tint over photo!) */
+    .hero {
+      padding: 52px var(--px) 40px;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: end;
+      gap: 36px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--blue);
+      background-color: var(--blue-pale);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-h1 {
+      font-size: clamp(52px, 6.2vw, 76px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    .hero-en {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.08em;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.75;
+      color: var(--ink-sub);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-panorama {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 21 / 9;
+      background-color: var(--subtle);
+    }
+
+    .hero-panorama picture,
+    .hero-panorama img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+    }
+
+    /* Immediate Dual-Campus Hub + Co-Creation Bento */
+    .hub-sec {
+      padding: 20px var(--px) 76px;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .swiss-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .cell {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cell--6 { grid-column: span 6; }
+    .cell--4 { grid-column: span 4; }
+    .cell--12 { grid-column: span 12; }
+
+    .cell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .campus-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background-color: var(--subtle);
+      color: var(--ink-sub);
+    }
+
+    .cell h2, .cell h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+    }
+
+    .cell p {
+      font-size: 14.5px;
+      color: var(--ink-sub);
+    }
+
+    .cell-link {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+    }
+
+    /* Co-Creation Manifesto Strip */
+    .manifesto-bar {
+      background-color: var(--subtle);
+      border-color: var(--border);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .manifesto-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pillar-mini {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .pillar-mini strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: var(--blue);
+    }
+
+    .pillar-mini span {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+
+    /* Gallery Cards Section */
+    .sec {
+      padding: 72px var(--px);
+      border-top: 1px solid var(--border);
+    }
+
+    .sec--white { background-color: var(--surface); }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sec-h2 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .clean-card {
+      background-color: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s;
+    }
+
+    .clean-card:hover {
+      border-color: var(--blue);
+    }
+
+    .clean-card-img {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .clean-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .clean-card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    /* News & FAQ Split */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .dads-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .dads-row {
+      min-height: 56px;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 15px;
+    }
+
+    .dads-row:hover .dads-row-title {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .dads-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background-color: var(--blue-pale);
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .dads-faq {
+      border-top: 1px solid var(--border);
+    }
+
+    .dads-faq details {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dads-faq summary {
+      min-height: 54px;
+      padding: 14px 4px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    .dads-faq summary::-webkit-details-marker { display: none; }
+    .dads-faq summary::after { content: "＋"; color: var(--blue); font-weight: 700; }
+    .dads-faq details[open] summary::after { content: "−"; }
+
+    .dads-faq p {
+      padding: 0 4px 18px;
+      color: var(--ink-sub);
+      font-size: 15px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 40px var(--px);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .nav { display: none; }
+      .hero-top,
+      .manifesto-bar,
+      .manifesto-pillars,
+      .cards-3,
+      .split-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero-panorama {
+        aspect-ratio: 4 / 3;
+      }
+      .cell--6, .cell--4 {
+        grid-column: span 12;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo-wrap">
+        <span class="logo-badge mono">SUTF</span>
+        <span class="logo-name">滋賀大学陸上競技部</span>
+      </a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="#campuses">キャンパス拠点</a>
+        <a href="#explore">部活案内</a>
+        <a href="../members.html">部員一覧</a>
+        <a href="../records.html">滋賀大記録</a>
+        <a href="#updates">お知らせ・FAQ</a>
+        <a href="../recruit.html" class="btn btn--primary">入部希望の方へ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Unobstructed Gallery Hero -->
+    <section class="hero" aria-labelledby="swiss-h1">
+      <div class="hero-top">
+        <div>
+          <span class="hero-meta mono">SHIGA UNIVERSITY TRACK &amp; FIELD</span>
+          <div class="hero-title-row">
+            <h1 id="swiss-h1" class="hero-h1">共創</h1>
+            <span class="hero-en mono">/ CO-CREATION</span>
+          </div>
+        </div>
+        <div class="hero-right">
+          <p class="hero-lead">
+            主体性と対話力で、全員が創るチームへ。<br />
+            挨拶と礼儀を大切に、共に前へ。
+          </p>
+          <div class="hero-actions">
+            <a href="../recruit.html" class="btn btn--primary">新入生向け案内を見る →</a>
+            <a href="../records.html" class="btn btn--secondary">滋賀大記録を見る</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panorama">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/hero-sp.png" />
+          <img src="../assets/hero-pc.png" alt="ブルートラックから一斉にスタートを切る滋賀大学陸上競技部の選手たち" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+    </section>
+
+    <!-- Dual Campus Quick Hub + Co-Creation Strip -->
+    <section id="campuses" class="hub-sec" aria-label="拠点とチーム理念">
+      <div class="swiss-grid">
+        <article class="cell cell--6">
+          <div class="cell-head">
+            <h3>彦根キャンパス拠点</h3>
+            <span class="campus-chip mono">HIKONE / 経済・DS</span>
+          </div>
+          <p>平日 14:40〜（4限）を中心に、彦根キャンパス新グランドおよびHATOスタジアムで活動しています。</p>
+          <a href="https://www.instagram.com/shiga_athletics/" target="_blank" rel="noopener noreferrer" class="cell-link">
+            Instagram @shiga_athletics で見学相談 ↗
+          </a>
+        </article>
+
+        <article class="cell cell--6">
+          <div class="cell-head">
+            <h3>大津キャンパス拠点</h3>
+            <span class="campus-chip mono">OTSU / 教育</span>
+          </div>
+          <p>教育キャンパスグランドおよび皇子山陸上競技場を拠点に活動し、合同練習や対校戦で一体となって戦います。</p>
+          <a href="https://www.instagram.com/shiga.edu_rikujo/" target="_blank" rel="noopener noreferrer" class="cell-link">
+            Instagram @shiga.edu_rikujo で見学相談 ↗
+          </a>
+        </article>
+
+        <div class="cell cell--12 manifesto-bar">
+          <div>
+            <span class="campus-chip mono">SLOGAN DEFINITION</span>
+            <h2 style="margin-top: 8px;">「共創」の3原則</h2>
+            <p style="margin-top: 4px;">部員全員でチームビルディングと運営を担う行動指針です。</p>
+          </div>
+          <div class="manifesto-pillars">
+            <div class="pillar-mini">
+              <strong>01. 主体性</strong>
+              <span>一人ひとりが考え、練習とチーム運営を自ら動かす。</span>
+            </div>
+            <div class="pillar-mini">
+              <strong>02. 対話力</strong>
+              <span>キャンパスや学年の垣根を越え、対話で高め合う。</span>
+            </div>
+            <div class="pillar-mini">
+              <strong>03. 挨拶・礼儀</strong>
+              <span>チームを構成する土台として、礼節と感謝を徹底する。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore -->
+    <section id="explore" class="sec sec--white">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-h2">滋賀大陸上部を知る</h2>
+          <span class="mono" style="font-size: 13px; color: var(--ink-muted);">03 CORE SECTIONS</span>
+        </div>
+
+        <div class="cards-3">
+          <a href="../recruit.html" class="clean-card">
+            <div class="clean-card-img">
+              <img src="../assets/explore-01.png" alt="リレーでバトンを繋ぐ選手" loading="lazy" decoding="async" />
+            </div>
+            <div class="clean-card-body">
+              <span class="mono" style="font-size: 12px; color: var(--blue);">01 / RECRUIT</span>
+              <h3>新入生向けの情報</h3>
+              <p style="font-size: 14px; color: var(--ink-sub);">練習日程・グラウンド案内・主将および監督からの挨拶。</p>
+              <span class="cell-link">詳しく見る →</span>
+            </div>
+          </a>
+
+          <a href="../members.html" class="clean-card">
+            <div class="clean-card-img">
+              <img src="../assets/explore-02.png" alt="部員全員の集合写真" loading="lazy" decoding="async" />
+            </div>
+            <div class="clean-card-body">
+              <span class="mono" style="font-size: 12px; color: var(--blue);">02 / MEMBERS</span>
+              <h3>部員紹介</h3>
+              <p style="font-size: 14px; color: var(--ink-sub);">各パートの選手・マネージャープロフィール一覧。</p>
+              <span class="cell-link">詳しく見る →</span>
+            </div>
+          </a>
+
+          <a href="../records.html" class="clean-card">
+            <div class="clean-card-img">
+              <img src="../assets/explore-03.png" alt="スタートブロックから飛び出す選手" loading="lazy" decoding="async" />
+            </div>
+            <div class="clean-card-body">
+              <span class="mono" style="font-size: 12px; color: var(--blue);">03 / RECORDS</span>
+              <h3>滋賀大記録</h3>
+              <p style="font-size: 14px; color: var(--ink-sub);">男女各種目の滋賀大学歴代最高記録データベース。</p>
+              <span class="cell-link">詳しく見る →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Updates & FAQ -->
+    <section id="updates" class="sec">
+      <div class="container split-2">
+        <div>
+          <div class="sec-head">
+            <h2 class="sec-h2">お知らせ</h2>
+          </div>
+          <div class="dads-list">
+            <a href="../recruit.html" class="dads-row">
+              <span class="dads-tag">新歓</span>
+              <span class="dads-row-title">新入生向け 練習見学・体験のご案内</span>
+            </a>
+            <a href="../recruit.html" class="dads-row">
+              <span class="dads-tag">大会</span>
+              <span class="dads-row-title">五大戦の開催・参加について</span>
+            </a>
+            <a href="../records.html" class="dads-row">
+              <span class="dads-tag">競技情報</span>
+              <span class="dads-row-title">主要大会への出場情報</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-head">
+            <h2 class="sec-h2">よくある質問</h2>
+          </div>
+          <div class="dads-faq">
+            <details name="faq-d" open>
+              <summary>Q. 未経験でも入部できますか？</summary>
+              <p>未経験の方も歓迎しています。まずは練習を見学してみてください。</p>
+            </details>
+            <details name="faq-d">
+              <summary>Q. 2回生以上でも入部できますか？</summary>
+              <p>2回生以上の方も歓迎しています。学年を問わずいつでもご相談を受け付けています。</p>
+            </details>
+            <details name="faq-d">
+              <summary>Q. 見学前に確認することは？</summary>
+              <p>新入生向けの情報ページで練習時間・場所をご確認のうえ、InstagramのDMからご連絡ください。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <strong>滋賀大学陸上競技部（彦根キャンパス ／ 大津キャンパス）</strong>
+      <span class="mono">© SHIGA UNIVERSITY TRACK &amp; FIELD CLUB</span>
+    </div>
+  </footer>
+</body>
+</html>

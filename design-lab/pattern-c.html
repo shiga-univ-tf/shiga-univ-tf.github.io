@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pattern C: Warm Co-Creation Editorial｜滋賀大学陸上競技部</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" />
+  <style>
+    /* ==========================================================================
+       Pattern C — note × Oura × TENTIAL
+       Rules:
+       - Warm paper canvas (#f8f6f2) + soft ink (#12202e) — never cold black
+       - Split Magazine Hero: bright un-darkened framed photos + editorial story
+       - Generous reading line-height (1.88), heading-only 0.04em tracking + palt
+       - Shiga Navy (#1b4478) paired with Club Banner Forest Green (#1d6b52)
+       - Friendly rounded cards (20px) & pill CTAs (9999px)
+       ========================================================================== */
+    :root {
+      --paper: #f8f6f2;
+      --paper-sand: #efeae0;
+      --white: #ffffff;
+      --tint-blue: #edf3f9;
+      --navy: #1b4478;
+      --navy-hover: #14355e;
+      --green: #1d6b52;
+      --green-pale: #e5f3ee;
+      --ink: #12202e;
+      --ink-sub: #4e5d6c;
+      --border: #e3ded4;
+      --px: clamp(20px, 5.5vw, 84px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", "Noto Sans JP", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.88;
+      color: var(--ink);
+      background-color: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      word-wrap: break-word;
+    }
+
+    h1, h2, h3 {
+      letter-spacing: 0.04em;
+      font-feature-settings: "palt";
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 3px;
+    }
+
+    /* Warm Paper Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(248, 246, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 var(--px);
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-jp {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .brand-en {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--ink-sub);
+      font-weight: 600;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-sub);
+      transition: color 0.2s;
+    }
+
+    .nav a:hover { color: var(--navy); }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 9999px;
+      padding: 12px 26px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .btn-pill--navy {
+      background-color: var(--navy);
+      color: var(--white) !important;
+    }
+
+    .btn-pill--navy:hover {
+      background-color: var(--navy-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill--outline {
+      background-color: var(--white);
+      color: var(--navy);
+      border: 1px solid #cbd6e2;
+    }
+
+    .btn-pill--outline:hover {
+      background-color: var(--tint-blue);
+    }
+
+    .nav .btn-pill--navy {
+      padding: 9px 20px;
+      font-size: 13px;
+    }
+
+    /* Split Editorial Magazine Hero (No dark overlay on photos!) */
+    .hero {
+      padding: 56px var(--px) 76px;
+    }
+
+    .hero-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      align-items: center;
+      gap: 52px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--green-pale);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      margin-bottom: 20px;
+    }
+
+    .hero-slogan-wrap {
+      margin-bottom: 20px;
+    }
+
+    .hero-slogan-sub {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--ink-sub);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .hero-h1 {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 700;
+      font-size: clamp(56px, 6.2vw, 84px);
+      line-height: 1.1;
+      color: var(--navy);
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.75;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--ink-sub);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Framed Photo Collage */
+    .hero-collage {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .collage-main {
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.4;
+      background-color: var(--paper-sand);
+    }
+
+    .collage-side {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .collage-sub {
+      border-radius: 20px;
+      overflow: hidden;
+      flex: 1;
+      background-color: var(--paper-sand);
+    }
+
+    .collage-note {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-sub);
+    }
+
+    .collage-note strong {
+      display: block;
+      color: var(--green);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .hero-collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Sections */
+    .sec {
+      padding: 80px var(--px);
+    }
+
+    .sec--white {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec--sand {
+      background-color: var(--paper-sand);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .sec-header {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--green);
+      text-transform: uppercase;
+    }
+
+    .sec-h2 {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 700;
+      line-height: 1.4;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    .sec-lead {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--ink-sub);
+    }
+
+    /* Story Cards for Co-Creation */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .story-card {
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .story-chip {
+      align-self: flex-start;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .story-card h3 {
+      font-family: "Shippori Mincho", serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .story-card p {
+      font-size: 14.5px;
+      color: var(--ink-sub);
+      line-height: 1.88;
+    }
+
+    /* Explore Magazine Cards */
+    .mag-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .mag-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease-out;
+    }
+
+    .mag-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .mag-img {
+      aspect-ratio: 16 / 10.5;
+      overflow: hidden;
+    }
+
+    .mag-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mag-body {
+      padding: 24px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .mag-body h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .mag-body p {
+      font-size: 14px;
+      color: var(--ink-sub);
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .mag-link {
+      margin-top: auto;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* News & Warm FAQ Two-Column */
+    .editorial-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .soft-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .soft-item {
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .soft-item:hover {
+      border-color: var(--navy);
+    }
+
+    .soft-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: var(--tint-blue);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      margin-right: 10px;
+    }
+
+    .faq-warm {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background-color: var(--paper);
+      padding: 0 20px;
+    }
+
+    .faq-warm + .faq-warm {
+      margin-top: 12px;
+    }
+
+    .faq-warm summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 0;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-warm summary::-webkit-details-marker { display: none; }
+    .faq-warm summary::after { content: "＋"; color: var(--navy); }
+    .faq-warm[open] summary::after { content: "−"; }
+
+    .faq-warm p {
+      padding-bottom: 18px;
+      font-size: 14.5px;
+      color: var(--ink-sub);
+    }
+
+    /* Warm Invitation Banner */
+    .invite-box {
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .invite-box h2 {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(24px, 3vw, 32px);
+      margin-bottom: 8px;
+    }
+
+    .invite-box p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 15px;
+    }
+
+    .invite-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .site-footer {
+      padding: 48px var(--px);
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+
+    @media (max-width: 920px) {
+      .nav { display: none; }
+      .hero-inner,
+      .hero-collage,
+      .story-grid,
+      .mag-grid,
+      .editorial-two-col {
+        grid-template-columns: 1fr;
+      }
+      .invite-box {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <span class="brand-jp">滋賀大学陸上競技部</span>
+        <span class="brand-en">SHIGA UNIVERSITY TRACK &amp; FIELD</span>
+      </a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="#story">共創の想い</a>
+        <a href="#explore">部活を知る</a>
+        <a href="../members.html">部員紹介</a>
+        <a href="../records.html">滋賀大記録</a>
+        <a href="../recruit.html" class="btn-pill btn-pill--navy">見学・体験のご案内</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Split Editorial Hero -->
+    <section class="hero" aria-labelledby="warm-h1">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-badge">彦根キャンパス × 大津キャンパス</span>
+          <div class="hero-slogan-wrap">
+            <span class="hero-slogan-sub">TEAM SLOGAN — CO-CREATION</span>
+            <h1 id="warm-h1" class="hero-h1">共創</h1>
+          </div>
+          <p class="hero-lead">
+            主体性と対話力で、全員が創るチームへ。<br />
+            挨拶と礼儀を大切に、共に前へ。
+          </p>
+          <p class="hero-desc">
+            経験やキャンパスの違いを越えて、一人ひとりの声に耳を傾けながらチームを育てています。大学生活で夢中になれる居場所を、一緒に創りませんか。
+          </p>
+          <div class="hero-actions">
+            <a href="../recruit.html" class="btn-pill btn-pill--navy">新入生向けの情報を見る →</a>
+            <a href="../members.html" class="btn-pill btn-pill--outline">部員の顔ぶれを見る</a>
+          </div>
+        </div>
+
+        <div class="hero-collage">
+          <div class="collage-main">
+            <img src="../assets/recruit-intro-pc.png" alt="笑顔で集まる滋賀大学陸上競技部の仲間たち" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="collage-side">
+            <div class="collage-sub">
+              <img src="../assets/explore-01.png" alt="青いバトンを繋いで走るリレー選手" decoding="async" />
+            </div>
+            <div class="collage-note">
+              <strong>未経験・マネージャーも歓迎</strong>
+              まずはグラウンドの空気を感じに、気軽に見学へ来てください。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story of Co-Creation -->
+    <section id="story" class="sec sec--white">
+      <div class="container">
+        <div class="sec-header">
+          <p class="sec-kicker">OUR CULTURE</p>
+          <h2 class="sec-h2">私たちが大切にする「共創」のかたち</h2>
+          <p class="sec-lead">速さだけでなく、チームをどう創り、どう支え合うか。部員全員で共有している3つの姿勢です。</p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card">
+            <span class="story-chip">01 主体性</span>
+            <h3>一人ひとりがチームの創り手</h3>
+            <p>日々の練習メニューから大会運営・新歓づくりまで、学年を問わず全員がアイデアを出し合い、自分たちの手でチームを動かします。</p>
+          </article>
+          <article class="story-card">
+            <span class="story-chip">02 対話力</span>
+            <h3>2つのキャンパスを対話でつなぐ</h3>
+            <p>彦根と大津、離れた環境だからこそ丁寧なコミュニケーションを重ね、互いの考えを尊重し合える温かい関係性を築いています。</p>
+          </article>
+          <article class="story-card">
+            <span class="story-chip">03 挨拶と礼儀</span>
+            <h3>応援されるチームであるために</h3>
+            <p>気持ちの良い挨拶、感謝の言葉、競技場への礼節。当たり前の土台を大切にすることが、結果として強いチームにつながると信じています。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Magazine Explore -->
+    <section id="explore" class="sec">
+      <div class="container">
+        <div class="sec-header">
+          <p class="sec-kicker">GUIDE FOR YOU</p>
+          <h2 class="sec-h2">滋賀大陸上部をもっと知る</h2>
+        </div>
+
+        <div class="mag-grid">
+          <a href="../recruit.html" class="mag-card">
+            <div class="mag-img">
+              <img src="../assets/hero-pc.png" alt="一斉にスタートを切る選手たち" loading="lazy" decoding="async" />
+            </div>
+            <div class="mag-body">
+              <h3>新入生向けの情報</h3>
+              <p>彦根・大津それぞれの活動曜日、練習グラウンド、体験練習の流れをわかりやすくまとめています。</p>
+              <span class="mag-link">詳しく読む →</span>
+            </div>
+          </a>
+
+          <a href="../members.html" class="mag-card">
+            <div class="mag-img">
+              <img src="../assets/explore-02.png" alt="横断幕を囲む部員集合写真" loading="lazy" decoding="async" />
+            </div>
+            <div class="mag-body">
+              <h3>部員紹介</h3>
+              <p>どんな先輩や仲間がいるのか、専門種目や出身校とともに部員一人ひとりを紹介しています。</p>
+              <span class="mag-link">詳しく読む →</span>
+            </div>
+          </a>
+
+          <a href="../records.html" class="mag-card">
+            <div class="mag-img">
+              <img src="../assets/explore-03.png" alt="スタートダッシュの瞬間" loading="lazy" decoding="async" />
+            </div>
+            <div class="mag-body">
+              <h3>滋賀大記録</h3>
+              <p>これまで先輩たちが築いてきた歴代最高記録の一覧です。次はあなたの名前が刻まれるかもしれません。</p>
+              <span class="mag-link">詳しく読む →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- News & FAQ -->
+    <section class="sec sec--white">
+      <div class="container editorial-two-col">
+        <div>
+          <p class="sec-kicker">NEWS</p>
+          <h2 class="sec-h2" style="margin-bottom: 24px;">お知らせ</h2>
+          <div class="soft-list">
+            <a href="../recruit.html" class="soft-item">
+              <span><span class="soft-tag">新歓</span>新入生向け 練習見学・体験のご案内</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="../recruit.html" class="soft-item">
+              <span><span class="soft-tag">大会</span>五大戦の開催・参加について</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="../records.html" class="soft-item">
+              <span><span class="soft-tag">記録</span>主要大会への出場情報</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="sec-kicker">Q &amp; A</p>
+          <h2 class="sec-h2" style="margin-bottom: 24px;">よくある質問</h2>
+          <details class="faq-warm" name="faq-c" open>
+            <summary>Q. 未経験でも入部できますか？</summary>
+            <p>もちろんです！初心者から始めた選手やマネージャーも楽しく活動しています。まずは見学で雰囲気を感じてみてください。</p>
+          </details>
+          <details class="faq-warm" name="faq-c">
+            <summary>Q. 2回生以上からでも入れますか？</summary>
+            <p>はい、回生を問わずいつでも歓迎しています。</p>
+          </details>
+          <details class="faq-warm" name="faq-c">
+            <summary>Q. どうやって見学を申し込めばいいですか？</summary>
+            <p>彦根・大津それぞれの公式InstagramのDMから「見学希望です」と一言送っていただければ大丈夫です！</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warm Invitation -->
+    <section class="sec">
+      <div class="container">
+        <div class="invite-box">
+          <div>
+            <h2>まずは、気軽に話してみませんか。</h2>
+            <p>練習の雰囲気や授業との両立など、InstagramのDMで先輩になんでも質問できます。</p>
+          </div>
+          <div class="invite-links">
+            <a href="https://www.instagram.com/shiga_athletics/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--outline">彦根 @shiga_athletics ↗</a>
+            <a href="https://www.instagram.com/shiga.edu_rikujo/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--outline">大津 @shiga.edu_rikujo ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© SHIGA UNIVERSITY TRACK &amp; FIELD CLUB — 滋賀大学陸上競技部（彦根・大津）</p>
+  </footer>
+</body>
+</html>

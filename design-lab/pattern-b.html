@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pattern B: Kinetic Track &amp; Field｜滋賀大学陸上競技部</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" />
+  <style>
+    /* ==========================================================================
+       Pattern B — Nike × BMW M / Ferrari × Stripe
+       Rules:
+       - High-impact photography & dramatic stadium dark bands (#070f1d)
+       - Alternating crisp ice-light bands (#f5f8fc / #ffffff)
+       - Towering condensed italic uppercase display type (line-height 0.92)
+       - Pill-shaped CTAs (border-radius: 9999px) & Bento Grid cards (16px)
+       - Signature 3-color track stripe (Shiga Blue / Sky Lane / Banner Green)
+       ========================================================================== */
+    :root {
+      --stadium: #070f1d;
+      --stadium-card: #101c30;
+      --track-blue: #00539b;
+      --lane-cyan: #1d8cf8;
+      --banner-green: #108558;
+      --ice: #f5f8fc;
+      --white: #ffffff;
+      --ink: #0b1526;
+      --ink-muted: #5b6b82;
+      --border-light: #e1e8f0;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --px: clamp(20px, 5.5vw, 88px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", "Noto Sans JP", sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--lane-cyan);
+      outline-offset: 3px;
+    }
+
+    /* BMW M inspired signature 3-stripe bar */
+    .track-stripe {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--track-blue) 0 34%, var(--lane-cyan) 34% 67%, var(--banner-green) 67% 100%);
+    }
+
+    /* Floating translucent dark nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(7, 15, 29, 0.88);
+      backdrop-filter: blur(14px);
+      color: var(--white);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 var(--px);
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      font-family: "Barlow Condensed", sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #4da6ff, #10b981);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo-text {
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav a {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.82);
+      transition: color 0.2s;
+    }
+
+    .nav a:hover { color: var(--white); }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 26px;
+      transition: transform 0.2s ease-out, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pill-btn--white {
+      background-color: var(--white);
+      color: var(--stadium);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .pill-btn--white:hover {
+      transform: translateY(-2px);
+      background-color: #e9f3ff;
+    }
+
+    .pill-btn--blue {
+      background-color: var(--lane-cyan);
+      color: var(--white) !important;
+      padding: 9px 20px;
+      font-size: 13px;
+    }
+
+    .pill-btn--blue:hover {
+      background-color: #0b76e0;
+    }
+
+    .pill-btn--ghost {
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      background-color: rgba(7, 15, 29, 0.45);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+    }
+
+    .pill-btn--ghost:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: var(--white);
+    }
+
+    /* Kinetic Hero */
+    .hero {
+      position: relative;
+      min-height: clamp(620px, calc(100svh - 76px), 860px);
+      background-color: var(--stadium);
+      color: var(--white);
+      display: flex;
+      align-items: flex-end;
+      padding: 80px var(--px) 64px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-bg picture, .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% 35%;
+      display: block;
+      filter: contrast(1.06) saturate(1.08);
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 28%, rgba(29, 140, 248, 0.08), transparent 48%),
+        linear-gradient(180deg, rgba(7, 15, 29, 0.18) 0%, rgba(7, 15, 29, 0.38) 48%, rgba(7, 15, 29, 0.94) 100%);
+    }
+
+    .hero-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: end;
+      gap: 40px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+    }
+
+    .hero-super {
+      font-family: "Barlow Condensed", sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: clamp(54px, 7.8vw, 112px);
+      line-height: 0.90;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .hero-super span {
+      display: block;
+      color: #60b5ff;
+    }
+
+    .hero-jp-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-jp-badge {
+      font-family: "Noto Sans JP", sans-serif;
+      font-weight: 900;
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+    }
+
+    .hero-copy {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 460px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    /* Right side Live Kinetic Card */
+    .hero-kpis {
+      background-color: rgba(16, 28, 48, 0.78);
+      border: 1px solid var(--border-dark);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .kpi-num {
+      font-family: "Barlow Condensed", sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 38px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--white);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .sec {
+      padding: 88px var(--px);
+    }
+
+    .sec--ice { background-color: var(--ice); }
+    .sec--dark { background-color: var(--stadium); color: var(--white); }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .sec-eyebrow {
+      font-family: "Barlow Condensed", sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      color: var(--lane-cyan);
+      text-transform: uppercase;
+    }
+
+    .sec-h2 {
+      font-size: clamp(28px, 3.4vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      margin-top: 4px;
+      margin-bottom: 36px;
+    }
+
+    /* Asymmetric Bento Grid (Nike / Apple sport campaign style) */
+    .bento {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      grid-template-rows: repeat(2, 260px);
+      gap: 20px;
+    }
+
+    .bento-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: var(--stadium);
+      color: var(--white);
+      display: flex;
+      align-items: flex-end;
+      padding: 28px;
+    }
+
+    .bento-card--tall {
+      grid-row: 1 / 3;
+      padding: 36px;
+    }
+
+    .bento-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .bento-card:hover img {
+        transform: scale(1.05);
+      }
+    }
+
+    .bento-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 15, 29, 0.05) 20%, rgba(7, 15, 29, 0.86) 100%);
+    }
+
+    .bento-info {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bento-num {
+      font-family: "Barlow Condensed", sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      color: #60b5ff;
+    }
+
+    .bento-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .bento-card--tall .bento-title {
+      font-size: 32px;
+    }
+
+    .bento-sub {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 6px;
+      max-width: 400px;
+    }
+
+    .bento-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--white);
+      color: var(--stadium);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Stadium Scoreboard Highlight Band */
+    .ethos-banner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .ethos-box {
+      background-color: var(--stadium-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .ethos-tag {
+      font-family: "Barlow Condensed", sans-serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: #34d399;
+    }
+
+    .ethos-box h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin: 8px 0 10px;
+    }
+
+    .ethos-box p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.75;
+    }
+
+    /* News Chips + Cards */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .news-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--lane-cyan);
+    }
+
+    .news-pill {
+      align-self: flex-start;
+      border-radius: 9999px;
+      background-color: var(--ice);
+      color: var(--track-blue);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+    }
+
+    .news-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .news-card-foot {
+      margin-top: auto;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lane-cyan);
+    }
+
+    /* FAQ & Campus CTA */
+    .dual-cta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .insta-pill-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .insta-pill-card h3 {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .insta-pill-card p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .site-footer {
+      background-color: #040912;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 48px var(--px);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .hero-wrap,
+      .bento,
+      .ethos-banner,
+      .news-grid,
+      .dual-cta {
+        grid-template-columns: 1fr;
+      }
+      .bento {
+        grid-template-rows: auto;
+      }
+      .bento-card, .bento-card--tall {
+        grid-row: auto;
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="track-stripe" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">SUTF</span>
+        <span class="logo-text">滋賀大学陸上競技部</span>
+      </a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="#discover">チームを知る</a>
+        <a href="#cocreation">共創とは</a>
+        <a href="../members.html">部員一覧</a>
+        <a href="../records.html">滋賀大記録</a>
+        <a href="../recruit.html" class="pill-btn pill-btn--blue">JOIN THE TEAM →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="kinetic-title">
+      <div class="hero-bg" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/hero-sp.png" />
+          <img src="../assets/hero-pc.png" alt="" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+
+      <div class="hero-wrap">
+        <div>
+          <div class="hero-tag">
+            <span class="hero-tag-dot" aria-hidden="true"></span>
+            <span>HIKONE &amp; OTSU TRACK &amp; FIELD</span>
+          </div>
+          <p class="hero-super" aria-hidden="true">
+            CO-CREATE<span>THE NEXT RECORD.</span>
+          </p>
+          <div class="hero-jp-row">
+            <h1 id="kinetic-title" class="hero-jp-badge">共創</h1>
+            <p class="hero-copy">
+              主体性と対話力で、全員が創るチームへ。<br />
+              挨拶と礼儀を大切に、共に前へ。
+            </p>
+          </div>
+          <div class="hero-cta-row">
+            <a href="../recruit.html" class="pill-btn pill-btn--white">入部・見学案内を見る →</a>
+            <a href="../records.html" class="pill-btn pill-btn--ghost">歴代滋賀大記録を見る</a>
+          </div>
+        </div>
+
+        <div class="hero-kpis" aria-label="チーム概要">
+          <div>
+            <p class="kpi-num">02</p>
+            <p class="kpi-label">彦根・大津キャンパス合同</p>
+          </div>
+          <div>
+            <p class="kpi-num">ALL</p>
+            <p class="kpi-label">全ブロック・未経験者歓迎</p>
+          </div>
+          <div>
+            <p class="kpi-num">100%</p>
+            <p class="kpi-label">学生主体のチーム運営</p>
+          </div>
+          <div>
+            <p class="kpi-num">5 UNIV</p>
+            <p class="kpi-label">五大戦・関西インカレ挑戦</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Discover -->
+    <section id="discover" class="sec">
+      <div class="container">
+        <p class="sec-eyebrow">DISCOVER OUR TEAM</p>
+        <h2 class="sec-h2">フィールドの熱量を、体感せよ。</h2>
+
+        <div class="bento">
+          <a href="../members.html" class="bento-card bento-card--tall">
+            <img src="../assets/explore-02.png" alt="滋賀大学陸上競技部の全員集合写真" loading="lazy" decoding="async" />
+            <div class="bento-info">
+              <div>
+                <p class="bento-num">01 / MEMBERS</p>
+                <h3 class="bento-title">部員紹介</h3>
+                <p class="bento-sub">2つのキャンパスから集まった選手・マネージャーたち。一人ひとりが主役のチーム。</p>
+              </div>
+              <span class="bento-circle" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="../recruit.html" class="bento-card">
+            <img src="../assets/explore-01.png" alt="リレーで疾走する選手" loading="lazy" decoding="async" />
+            <div class="bento-info">
+              <div>
+                <p class="bento-num">02 / FOR FRESHMEN</p>
+                <h3 class="bento-title">新入生向けの情報</h3>
+                <p class="bento-sub">練習時間・グラウンド・見学体験の案内はこちら。</p>
+              </div>
+              <span class="bento-circle" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="../records.html" class="bento-card">
+            <img src="../assets/explore-03.png" alt="スタートダッシュを決める選手" loading="lazy" decoding="async" />
+            <div class="bento-info">
+              <div>
+                <p class="bento-num">03 / SHIGA RECORDS</p>
+                <h3 class="bento-title">滋賀大記録</h3>
+                <p class="bento-sub">先輩たちが刻んできた歴代最高タイム・記録に挑む。</p>
+              </div>
+              <span class="bento-circle" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Stadium Ethos Band -->
+    <section id="cocreation" class="sec sec--dark">
+      <div class="container">
+        <p class="sec-eyebrow">TEAM IDENTITY — CO-CREATION</p>
+        <h2 class="sec-h2">「共創」が、私たちの強さになる。</h2>
+
+        <div class="ethos-banner">
+          <article class="ethos-box">
+            <span class="ethos-tag">PILLAR 01 / OWNERSHIP</span>
+            <h3>主体性でチームを動かす</h3>
+            <p>誰かに言われて走るのではなく、自分たちで目標と運営を設計し、より良い練習環境を創り出します。</p>
+          </article>
+          <article class="ethos-box">
+            <span class="ethos-tag">PILLAR 02 / DIALOGUE</span>
+            <h3>対話力で壁を越える</h3>
+            <p>パートや回生、彦根・大津の距離を越えて対話を重ね、全員が納得感をもって挑戦できる空気を育てます。</p>
+          </article>
+          <article class="ethos-box">
+            <span class="ethos-tag">PILLAR 03 / RESPECT</span>
+            <h3>挨拶と礼儀を誇りに</h3>
+            <p>競技力以前に、気持ちの良い挨拶や審判・仲間への礼節を徹底し、応援される体育会であり続けます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- News + Dual SNS -->
+    <section class="sec sec--ice">
+      <div class="container">
+        <p class="sec-eyebrow">LATEST UPDATES &amp; CONTACT</p>
+        <h2 class="sec-h2">お知らせ・見学のご相談</h2>
+
+        <div class="news-grid">
+          <a href="../recruit.html" class="news-card">
+            <span class="news-pill">新歓情報</span>
+            <h3>新入生向け 練習見学・体験のご案内を公開中</h3>
+            <span class="news-card-foot">詳しく見る →</span>
+          </a>
+          <a href="../recruit.html" class="news-card">
+            <span class="news-pill">大会情報</span>
+            <h3>五大戦の開催・参加について</h3>
+            <span class="news-card-foot">詳しく見る →</span>
+          </a>
+          <a href="../records.html" class="news-card">
+            <span class="news-pill">競技記録</span>
+            <h3>主要大会への出場情報・滋賀大記録一覧</h3>
+            <span class="news-card-foot">詳しく見る →</span>
+          </a>
+        </div>
+
+        <div class="dual-cta">
+          <div class="insta-pill-card">
+            <div>
+              <h3>彦根キャンパス Instagram</h3>
+              <p>練習風景や見学DMはこちら（@shiga_athletics）</p>
+            </div>
+            <a href="https://www.instagram.com/shiga_athletics/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--blue">DMで相談 ↗</a>
+          </div>
+          <div class="insta-pill-card">
+            <div>
+              <h3>大津キャンパス Instagram</h3>
+              <p>教育キャンパスの活動情報はこちら（@shiga.edu_rikujo）</p>
+            </div>
+            <a href="https://www.instagram.com/shiga.edu_rikujo/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--blue">DMで相談 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="track-stripe" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <strong>滋賀大学陸上競技部｜SHIGA UNIVERSITY TRACK &amp; FIELD</strong>
+      <span>© SHIGA UNIVERSITY TRACK &amp; FIELD CLUB</span>
+    </div>
+  </footer>
+</body>
+</html>
