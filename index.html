@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -52,16 +52,57 @@
 
     <main id="main-content" tabindex="-1">
       <!-- ==================== Hero ==================== -->
-      <section class="hero-section">
+      <section class="hero-section" aria-labelledby="hero-title">
         <div class="hero-bg" aria-hidden="true">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/hero-sp.png" />
             <img src="assets/hero-pc.png" alt="" fetchpriority="high" decoding="async" />
           </picture>
           <div class="hero-bg-overlay"></div>
+          <div class="hero-track-lines"></div>
+          <span class="hero-watermark">CO-CREATION</span>
         </div>
 
-        <h1 class="hero-heading">共創</h1>
+        <div class="hero-inner">
+          <div class="hero-content">
+            <p class="hero-eyebrow">
+              <span class="hero-eyebrow-bar" aria-hidden="true"></span>
+              <span>SHIGA UNIVERSITY TRACK &amp; FIELD</span>
+            </p>
+
+            <h1 id="hero-title" class="hero-heading">
+              <span class="hero-heading-jp">共創</span>
+              <span class="hero-heading-en" aria-hidden="true">CO-CREATION</span>
+            </h1>
+
+            <p class="hero-lead">
+              彦根・大津、2つのキャンパスからひとつのチームへ。<br />
+              仲間と高め合い、記録のその先へ挑む。
+            </p>
+
+            <div class="hero-actions">
+              <a href="recruit.html" class="hero-cta">
+                <span class="hero-cta-label">入部希望の方へ</span>
+                <span class="hero-cta-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="records.html" class="hero-cta-sub">
+                <span>滋賀大記録を見る</span>
+                <span class="hero-cta-sub-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-aside" aria-hidden="true">
+            <div class="hero-campus-meta">
+              <span class="hero-campus-tag">HIKONE / OTSU CAMPUS</span>
+              <span class="hero-campus-sub">OFFICIAL WEBSITE</span>
+            </div>
+            <a href="#news" class="hero-scroll" tabindex="-1">
+              <span class="hero-scroll-text">SCROLL</span>
+              <span class="hero-scroll-line"></span>
+            </a>
+          </div>
+        </div>
       </section>
 
       <!-- ==================== News ==================== -->
