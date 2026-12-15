@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#00539b" />
   <title>部員紹介｜滋賀大学陸上競技部</title>
-  <meta name="description"
-    content="滋賀大学陸上競技部の部員紹介ページです。1〜4回生・大学院生のプロフィール（種目・氏名・学部・出身高校・自己ベスト・一言）を掲載しています。" />
+  <meta name="description" content="滋賀大学陸上競技部の部員紹介ページです。1〜4回生・大学院生のプロフィール（種目・氏名・学部・出身高校・自己ベスト・一言）を掲載しています。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
@@ -28,7 +27,8 @@
         </a>
 
         <!-- スマホ用メニューボタン -->
-        <button type="button" id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="header-nav" aria-label="メニューを開閉">
+        <button type="button" id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="header-nav"
+          aria-label="メニューを開閉">
           <span class="menu-btn-icon" id="menu-btn-icon" aria-hidden="true">☰</span>
           <span class="menu-btn-label" aria-hidden="true">MENU</span>
         </button>
@@ -52,167 +52,154 @@
 
     <main id="main-content" tabindex="-1">
       <!-- ==================== Intro ==================== -->
-      <section class="subpage-section subpage-section--pale">
-        <nav class="breadcrumb-line" aria-label="パンくずリスト"><a href="index.html">ホーム</a>  /  部員紹介</nav>
-        <p class="section-eyebrow">OUR MEMBERS</p>
+      <section class="subpage-section subpage-section--pale subpage-section--members-intro">
+        <nav class="breadcrumb-line" aria-label="パンくずリスト"><a href="index.html">ホーム</a> / 部員紹介</nav>
+        <p class="section-eyebrow">MEMBERS</p>
 
-        <h1 class="subpage-heading subpage-heading--large">
-          <span class="heading-line">それぞれの目標。</span>
-          <span class="heading-line">ひとつのチーム。</span>
+        <h1 class="subpage-heading subpage-heading--large subpage-heading--brand">
+          <span class="heading-line">部員紹介</span>
         </h1>
       </section>
 
       <!-- ==================== Members ==================== -->
-      <section class="subpage-section subpage-section--white">
+      <section class="subpage-section subpage-section--white subpage-section--members-list">
         <!-- 学年タブ -->
         <div class="grade-tabs" role="tablist" aria-label="学年切り替え">
-          <button type="button" id="tab-grade-1" class="grade-tab is-active" role="tab" aria-selected="true" data-grade-tab="1回生"
-           >
+          <button type="button" id="tab-grade-1" class="grade-tab is-active" role="tab" aria-selected="true"
+            data-grade-tab="1回生">
             <span>1回生</span>
           </button>
-          <button type="button" id="tab-grade-2" class="grade-tab" role="tab" aria-selected="false" tabindex="-1" data-grade-tab="2回生"
-           >
+          <button type="button" id="tab-grade-2" class="grade-tab" role="tab" aria-selected="false" tabindex="-1"
+            data-grade-tab="2回生">
             <span>2回生</span>
           </button>
-          <button type="button" id="tab-grade-3" class="grade-tab" role="tab" aria-selected="false" tabindex="-1" data-grade-tab="3回生"
-           >
+          <button type="button" id="tab-grade-3" class="grade-tab" role="tab" aria-selected="false" tabindex="-1"
+            data-grade-tab="3回生">
             <span>3回生</span>
           </button>
-          <button type="button" id="tab-grade-4" class="grade-tab" role="tab" aria-selected="false" tabindex="-1" data-grade-tab="4回生"
-           >
+          <button type="button" id="tab-grade-4" class="grade-tab" role="tab" aria-selected="false" tabindex="-1"
+            data-grade-tab="4回生">
             <span>4回生</span>
           </button>
-          <button type="button" id="tab-grade-grad" class="grade-tab" role="tab" aria-selected="false" tabindex="-1" data-grade-tab="院生"
-           >
+          <button type="button" id="tab-grade-grad" class="grade-tab" role="tab" aria-selected="false" tabindex="-1"
+            data-grade-tab="院生">
             <span>院生</span>
           </button>
         </div>
 
         <div id="members-panel" class="tabs-panel-stack" role="tabpanel" aria-labelledby="tab-grade-1">
           <h2 id="members-grade-heading" class="subpage-sec-title">1回生</h2>
-
-          <p class="members-disclaimer">
-            以下の氏名・高校・学部・PB・一言はすべて架空の掲載例です。実際の部員情報に差し替えて使用します。
-          </p>
-
           <!-- 部員カード一覧（初期表示：1回生、タブ切り替え時にapp.jsが再描画） -->
           <div id="members-cards-grid" class="members-cards-grid">
-          <!-- 01 山田 翔太 -->
-          <article class="member-card">
-            <div class="member-card-top">
-              <div class="member-card-tags">
-                <span class="member-role-badge member-role-badge--athlete">選手</span>
-                <p class="member-event-tag">100m</p>
-              </div>
-              <p class="member-num">01</p>
-            </div>
-            <p class="member-kana">ヤマダ ショウタ</p>
-            <h3 class="member-name">山田 翔太</h3>
-            <p class="member-faculty">経済学部  /  1回生</p>
-            <div class="member-details">
-              <p>出身高校   彦根東高校</p>
-            </div>
-            <div class="member-pb-box">
-              <p class="member-pb-label">PERSONAL BEST</p>
-              <dl class="member-pb-list">
-                <div class="member-pb-item">
-                  <dt class="member-pb-event">100m</dt>
-                  <dd class="member-pb-value">11秒20</dd>
+            <!-- 01 山田 翔太 -->
+            <article class="member-card">
+              <div class="member-card-top">
+                <div class="member-card-tags">
+                  <span class="member-role-badge member-role-badge--athlete">選手</span>
+                  <p class="member-event-tag">100m</p>
                 </div>
-              </dl>
-            </div>
-            <p class="member-comment">「一本一本の練習を大切に。」</p>
-          </article>
+                <p class="member-num">01</p>
+              </div>
+              <p class="member-kana">ヤマダ ショウタ</p>
+              <h3 class="member-name">山田 翔太</h3>
+              <p class="member-faculty">経済学部 / 1回生</p>
+              <div class="member-details">
+                <p>出身高校 彦根東高校</p>
+              </div>
+              <div class="member-pb-box">
+                <p class="member-pb-label">PERSONAL BEST</p>
+                <dl class="member-pb-list">
+                  <div class="member-pb-item">
+                    <dt class="member-pb-event">100m</dt>
+                    <dd class="member-pb-value">11秒20</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="member-comment">「一本一本の練習を大切に。」</p>
+            </article>
 
-          <!-- 02 田中 美咲 -->
-          <article class="member-card">
-            <div class="member-card-top">
-              <div class="member-card-tags">
-                <span class="member-role-badge member-role-badge--athlete">選手</span>
-                <p class="member-event-tag">800m</p>
-              </div>
-              <p class="member-num">02</p>
-            </div>
-            <p class="member-kana">タナカ ミサキ</p>
-            <h3 class="member-name">田中 美咲</h3>
-            <p class="member-faculty">教育学部  /  1回生</p>
-            <div class="member-details">
-              <p>出身高校   膳所高校</p>
-            </div>
-            <div class="member-pb-box">
-              <p class="member-pb-label">PERSONAL BEST</p>
-              <dl class="member-pb-list">
-                <div class="member-pb-item">
-                  <dt class="member-pb-event">800m</dt>
-                  <dd class="member-pb-value">2分24秒50</dd>
+            <!-- 02 田中 美咲 -->
+            <article class="member-card">
+              <div class="member-card-top">
+                <div class="member-card-tags">
+                  <span class="member-role-badge member-role-badge--athlete">選手</span>
+                  <p class="member-event-tag">800m</p>
                 </div>
-              </dl>
-            </div>
-            <p class="member-comment">「昨日の自分を超えたいです。」</p>
-          </article>
+                <p class="member-num">02</p>
+              </div>
+              <p class="member-kana">タナカ ミサキ</p>
+              <h3 class="member-name">田中 美咲</h3>
+              <p class="member-faculty">教育学部 / 1回生</p>
+              <div class="member-details">
+                <p>出身高校 膳所高校</p>
+              </div>
+              <div class="member-pb-box">
+                <p class="member-pb-label">PERSONAL BEST</p>
+                <dl class="member-pb-list">
+                  <div class="member-pb-item">
+                    <dt class="member-pb-event">800m</dt>
+                    <dd class="member-pb-value">2分24秒50</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="member-comment">「昨日の自分を超えたいです。」</p>
+            </article>
 
-          <!-- 03 佐藤 悠真 -->
-          <article class="member-card">
-            <div class="member-card-top">
-              <div class="member-card-tags">
-                <span class="member-role-badge member-role-badge--athlete">選手</span>
-                <p class="member-event-tag">5000m</p>
-              </div>
-              <p class="member-num">03</p>
-            </div>
-            <p class="member-kana">サトウ ユウマ</p>
-            <h3 class="member-name">佐藤 悠真</h3>
-            <p class="member-faculty">データサイエンス学部  /  1回生</p>
-            <div class="member-details">
-              <p>出身高校   石山高校</p>
-            </div>
-            <div class="member-pb-box">
-              <p class="member-pb-label">PERSONAL BEST</p>
-              <dl class="member-pb-list">
-                <div class="member-pb-item">
-                  <dt class="member-pb-event">5000m</dt>
-                  <dd class="member-pb-value">15分40秒00</dd>
+            <!-- 03 佐藤 悠真 -->
+            <article class="member-card">
+              <div class="member-card-top">
+                <div class="member-card-tags">
+                  <span class="member-role-badge member-role-badge--athlete">選手</span>
+                  <p class="member-event-tag">5000m</p>
                 </div>
-              </dl>
-            </div>
-            <p class="member-comment">「仲間と一緒に強くなる。」</p>
-          </article>
+                <p class="member-num">03</p>
+              </div>
+              <p class="member-kana">サトウ ユウマ</p>
+              <h3 class="member-name">佐藤 悠真</h3>
+              <p class="member-faculty">データサイエンス学部 / 1回生</p>
+              <div class="member-details">
+                <p>出身高校 石山高校</p>
+              </div>
+              <div class="member-pb-box">
+                <p class="member-pb-label">PERSONAL BEST</p>
+                <dl class="member-pb-list">
+                  <div class="member-pb-item">
+                    <dt class="member-pb-event">5000m</dt>
+                    <dd class="member-pb-value">15分40秒00</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="member-comment">「仲間と一緒に強くなる。」</p>
+            </article>
 
-          <!-- 04 鈴木 葵 -->
-          <article class="member-card">
-            <div class="member-card-top">
-              <div class="member-card-tags">
-                <span class="member-role-badge member-role-badge--athlete">選手</span>
-                <p class="member-event-tag">やり投</p>
-              </div>
-              <p class="member-num">04</p>
-            </div>
-            <p class="member-kana">スズキ アオイ</p>
-            <h3 class="member-name">鈴木 葵</h3>
-            <p class="member-faculty">経済学部  /  1回生</p>
-            <div class="member-details">
-              <p>出身高校   草津東高校</p>
-            </div>
-            <div class="member-pb-box">
-              <p class="member-pb-label">PERSONAL BEST</p>
-              <dl class="member-pb-list">
-                <div class="member-pb-item">
-                  <dt class="member-pb-event">やり投</dt>
-                  <dd class="member-pb-value">35m20</dd>
+            <!-- 04 鈴木 葵 -->
+            <article class="member-card">
+              <div class="member-card-top">
+                <div class="member-card-tags">
+                  <span class="member-role-badge member-role-badge--athlete">選手</span>
+                  <p class="member-event-tag">やり投</p>
                 </div>
-              </dl>
-            </div>
-            <p class="member-comment">「自分らしく、全力で！」</p>
-          </article>
+                <p class="member-num">04</p>
+              </div>
+              <p class="member-kana">スズキ アオイ</p>
+              <h3 class="member-name">鈴木 葵</h3>
+              <p class="member-faculty">経済学部 / 1回生</p>
+              <div class="member-details">
+                <p>出身高校 草津東高校</p>
+              </div>
+              <div class="member-pb-box">
+                <p class="member-pb-label">PERSONAL BEST</p>
+                <dl class="member-pb-list">
+                  <div class="member-pb-item">
+                    <dt class="member-pb-event">やり投</dt>
+                    <dd class="member-pb-value">35m20</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="member-comment">「自分らしく、全力で！」</p>
+            </article>
+          </div>
         </div>
-        </div>
-      </section>
-
-      <!-- ==================== Team Invitation ==================== -->
-      <section class="subpage-section subpage-section--blue">
-        <p class="blue-sec-eyebrow">ONE TEAM. MANY POSSIBILITIES.</p>
-        <h2 class="blue-sec-heading blue-sec-heading--members">一緒に、次の一歩を。</h2>
-        <a href="recruit.html" class="blue-sec-inline-link">新入生・入部希望の方へ  →</a>
       </section>
     </main>
 

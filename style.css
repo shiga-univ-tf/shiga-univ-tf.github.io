@@ -878,6 +878,10 @@ main {
   line-height: 1.65;
 }
 
+.subpage-heading--brand {
+  color: var(--brand-blue);
+}
+
 .subpage-lead {
   font-family: 'Noto Sans JP', sans-serif;
   font-weight: 400;
@@ -1673,7 +1677,8 @@ main {
    ========================================================================== */
 .recruit-hero-img-wrap {
   width: 100%;
-  height: 290px;
+  aspect-ratio: 16 / 9;
+  max-height: 540px;
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-md);
@@ -1685,6 +1690,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 45%;
   display: block;
 }
 
@@ -1866,6 +1872,28 @@ main {
 /* ==========================================================================
    Subpage 2: 部員紹介 (members.html — 19:82 PC / 19:102 SP)
    ========================================================================== */
+.subpage-section--members-intro {
+  padding-block: 36px 24px;
+  gap: 0;
+}
+
+.subpage-section--members-intro .breadcrumb-line {
+  margin-block-end: 16px;
+}
+
+.subpage-section--members-intro .section-eyebrow {
+  margin-block-end: 6px;
+}
+
+.subpage-section--members-intro .subpage-heading--large,
+.subpage-section--members-intro .subpage-heading--large .heading-line {
+  line-height: 1.25;
+}
+
+.subpage-section--members-list {
+  padding-block-start: 36px;
+}
+
 .grade-tabs {
   width: 100%;
   display: flex;
@@ -2849,7 +2877,8 @@ main {
 
   /* Recruit SP (19:64) */
   .recruit-hero-img-wrap {
-    height: 210px;
+    aspect-ratio: 5 / 3;
+    max-height: 260px;
   }
 
   .recruit-anchor-nav {
@@ -2891,6 +2920,23 @@ main {
   }
 
   /* Members SP (19:102) */
+  .subpage-section--members-intro {
+    padding: 24px 24px 18px;
+    gap: 0;
+  }
+
+  .subpage-section--members-intro .breadcrumb-line {
+    margin-block-end: 12px;
+  }
+
+  .subpage-section--members-intro .section-eyebrow {
+    margin-block-end: 4px;
+  }
+
+  .subpage-section--members-list {
+    padding-block-start: 24px;
+  }
+
   .grade-tabs {
     gap: 4px;
     padding: 4px;
